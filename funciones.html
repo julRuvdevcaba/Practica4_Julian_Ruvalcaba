@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funciones en JavaScript</title>
+</head>
+<body>
+
+    <h1>Práctica: Uso de Funciones en JavaScript</h1>
+
+    <h2>Ejercicio 1 — Función Tradicional</h2>
+    <label for="numero">Número 1:</label>
+    <input type="number" id="numero">
+    <button onclick="verificarParImpar()">Verificar si es par o impar</button>
+    <div id="resultado"></div>
+
+    <hr>
+
+   
+    <h2>Ejercicio 2 — Función Anónima</h2>
+    <label for="numeroFactorial">Número:</label>
+    <input type="number" id="numeroFactorial">
+    <button onclick="calcularFactorial()">Calcular Factorial</button>
+    <div id="resultadoFactorial"></div>
+
+    <hr>
+
+    <h2>Ejercicio 3 — Arrow Function</h2>
+    <label for="numeroCuadrado">Número:</label>
+    <input type="number" id="numeroCuadrado">
+    <button onclick="calcularCuadrado()">Calcular Cuadrado</button>
+    <div id="resultadoCuadrado"></div>
+
+    <hr>
+
+    <h2>Ejercicio 4 — Comparación de Tipos de Funciones</h2>
+    <label for="numeroComparacion">Número:</label>
+    <input type="number" id="numeroComparacion">
+    <button onclick="compararFunciones()">Comparar</button>
+    <div id="resultadoComparacion"></div>
+
+    <hr>
+
+    <h2>Ejercicio 5 — Combinación de Funciones</h2>
+    <label for="numeroA">Número A:</label>
+    <input type="number" id="numeroA">
+    <label for="numeroB">Número B:</label>
+    <input type="number" id="numeroB">
+    <button onclick="ejecutarCombinacion()">Calcular</button>
+    <div id="resultadoCombinacion"></div>
+
+    <hr>
+
+    <h2>Reto Integrador — Calculadora Básica</h2>
+    <p>Números definidos: <strong>12</strong> y <strong>-5</strong></p>
+    <button onclick="ejecutarCalculadora()">Ejecutar Calculadora</button>
+    <div id="resultadoReto"></div>
+
+
+    <script>
+
+        // Ejercicio 1: Función Tradicional
+        // verificarParImpar() pasa numeroInput.value
+        // a espar() en lugar de la variable "numero".
+        function espar(numero) {
+            if (numero % 2 === 0) {
+                return "Es par";
+            } else {
+                return "Es impar";
+            }
+        }
+
+        function verificarParImpar() {
+            const numeroInput = document.getElementById('numero');
+            document.getElementById('resultado').innerHTML = espar(numeroInput.value);
+        }
+
+        // Ejercicio 2: Función Anónima
+        // calcularFactorial() apunta al input y div
+        // dedicados de este ejercicio.
+        const factorial = function(numero) {
+            if (numero === 0) {
+                return 1;
+            } else {
+                let f = 1;
+                for (let i = 1; i <= numero; i++) {
+                    f *= i;
+                }
+                return f;
+            }
+        }
+
+        function calcularFactorial() {
+            const numeroInput = document.getElementById('numeroFactorial');
+            document.getElementById('resultadoFactorial').innerHTML =
+                "El factorial de " + numeroInput.value + " es: " + factorial(numeroInput.value);
+        }
+
+        // Ejercicio 3: Arrow Function
+        // calcularCuadrado() lee el input correcto y escribe con innerHTML.
+       
+        const cuadrado = (numero) => numero * numero;
+
+        function calcularCuadrado() {
+            const numeroCuadrado = document.getElementById("numeroCuadrado");
+            document.getElementById("resultadoCuadrado").innerHTML =
+                "El cuadrado de " + numeroCuadrado.value + " es: " + cuadrado(numeroCuadrado.value);
+        }
+
+        // Ejercicio 4: Comparación de Tipos de Funciones
+        // cuadradoFlecha y compararFunciones() para
+        // completar el trio y mostrar los tres resultados juntos.
+        
+        
+        function cuadradoTradicional(num) {
+            return num * num;
+        }
+        const cuadradoanonima = function(num) {
+            return num * num;
+        }
+        const cuadradoFlecha = (num) => num * num;
+
+        function compararFunciones() {
+            const num = document.getElementById("numeroComparacion").value;
+            document.getElementById("resultadoComparacion").innerHTML =
+                "Función tradicional: "  + cuadradoTradicional(num) + "<br>" +
+                "Función anónima: "      + cuadradoanonima(num)     + "<br>" +
+                "Arrow function: "       + cuadradoFlecha(num);
+        }
+
+
+        // Ejercicio 5: Combinación de Funciones
+        // ejecutarCombinacion() que lee los dos inputs
+        // y llama a miTradicional() para arrancar la cadena.
+       
+       
+        const miFlecha = (a, b) => a + b;
+        const miFuncion = function(a, b) {
+            return miFlecha(a, b);
+        }
+        function miTradicional(a, b) {
+            return miFuncion(a, b);
+        }
+
+        function ejecutarCombinacion() {
+            const a = document.getElementById("numeroA").value;
+            const b = document.getElementById("numeroB").value;
+            document.getElementById("resultadoCombinacion").innerHTML =
+                "La suma de " + a + " + " + b + " = " + miTradicional(a, b);
+        }
+
+
+        // Reto Integrador: Calculadora Básica
+        // Números definidos como constantes para fácil modificación.
+        // 1. Función Tradicional: signo del número.
+        // 2. Función Anónima: suma y resta.
+        // 3. Arrow Function: multiplicación.
+        // 4. Función Principal (tradicional): llama a las tres
+        //    y escribe todos los resultados con innerHTML.
+
+        const NUM_A = 12;
+        const NUM_B = -5;
+
+        // 1. Función Tradicional
+        function signo(numero) {
+            if (numero > 0) {
+                return "positivo";
+            } else if (numero < 0) {
+                return "negativo";
+            } else {
+                return "cero";
+            }
+        }
+
+        // 2. Función Anónima
+        const operacionesBasicas = function(a, b) {
+            return "Suma: " + (a + b) + "<br>Resta: " + (a - b);
+        }
+
+        // 3. Arrow Function
+        const multiplicar = (a, b) => a * b;
+
+        // 4. Función Principal Tradicional
+        function ejecutarCalculadora() {
+            document.getElementById("resultadoReto").innerHTML =
+                "<strong>Números: " + NUM_A + " y " + NUM_B + "</strong><br><br>" +
+                "Signo de " + NUM_A + ": " + signo(NUM_A) + "<br>" +
+                "Signo de " + NUM_B + ": " + signo(NUM_B) + "<br><br>" +
+                operacionesBasicas(NUM_A, NUM_B)            + "<br><br>" +
+                "Multiplicación: " + multiplicar(NUM_A, NUM_B);
+        }
+
+    </script>
+
+</body>
+</html>
